@@ -3,17 +3,17 @@
 조선미녀 글로벌 공식몰 리워드 페이지 리뉴얼 시안입니다. 구성과 레이아웃은 [LANEIGE Rewards](https://us.laneige.com/pages/rewards)를 기준으로 하고, 내용은 현재 [BOJ Rewards](https://beautyofjoseon.com/pages/rewards) 페이지의 내용을 넣었습니다.
 
 - 호스팅: **GitHub Pages**
-- 콘텐츠: **Supabase** (`rewards_copy`, `rewards_items` 테이블) — 아마존 배너 보드와 같은 프로젝트, 같은 관리자 계정
+- 콘텐츠: **Supabase** (`rewards_copy`, `rewards_items` 테이블) — 아마존 배너 보드와 같은 프로젝트
+- 로그인 없이 누구나 열람하는 컨펌용 페이지입니다.
 - Supabase에 테이블이 없거나 연결이 안 되면 `js/content.js`의 기본 내용으로 표시됩니다.
 
 ```
 ├─ index.html            리워드 페이지
-├─ admin.html            콘텐츠 관리 (관리자 로그인)
 ├─ config.js             Supabase 주소 / anon 키
 ├─ css/style.css
 ├─ js/content.js         기본 콘텐츠 (Supabase 시드와 동일)
 ├─ js/icons.js           아이콘·픽토그램
-├─ js/app.js, admin.js
+├─ js/app.js
 ├─ fonts/                Figtree (OFL)
 ├─ img/                  배너 프레임, 카드 텍스처, 추천 이미지
 └─ supabase/schema.sql   테이블 + 보안 정책 + 시드
@@ -37,7 +37,7 @@
 1. Supabase 대시보드 → **SQL Editor** → `supabase/schema.sql` 전체 붙여넣고 **Run**
    - `rewards_copy`, `rewards_items` 테이블, 보안 정책(누구나 읽기 / 관리자만 쓰기), 현재 페이지 내용 시드가 만들어집니다.
    - 아마존 배너 보드의 `admins` 테이블과 `is_admin()` 함수를 그대로 씁니다.
-2. 끝. `admin.html`에서 같은 관리자 계정으로 로그인하면 문구·항목을 수정할 수 있습니다.
+2. 문구·항목 수정은 Supabase 대시보드 → **Table Editor** → `rewards_copy` / `rewards_items`에서 셀을 직접 고치면 됩니다. 페이지를 새로고침하면 반영됩니다.
 
 ## 배포
 
