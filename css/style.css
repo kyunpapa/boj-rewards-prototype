@@ -4,15 +4,15 @@
 @font-face { font-family: "Figtree"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/figtree-600.woff2") format("woff2"); }
 @font-face { font-family: "Figtree"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/figtree-700.woff2") format("woff2"); }
 :root {
-  --accent: #A63F50;        /* deep rose: headings, numbers, icons */
-  --accent-dark: #86303F;
-  --pink: #F2B3BA;          /* Deep Apricot (brand primary) */
-  --pink-pale: #F9E0E3;
+  --accent: #86505A;        /* deep rose: headings, numbers, icons */
+  --accent-dark: #6E3D45;
+  --pink: #CFB5B6;          /* dusty rose — banner floor */
+  --pink-pale: #F2E6E5;
   --ink: #101010;           /* Muk Black */
   --text: #2A2A2A;
   --muted: #5C5C5C;
-  --gray: #F3F0EC;          /* warm gray section ground */
-  --line: #D3CBC2;
+  --gray: #F6EFEE;          /* rose ivory section ground */
+  --line: #DACDCB;
   --white: #FFFFFF;
   --radius: 10px;
   --wrap: 1180px;
@@ -61,11 +61,11 @@ button { font-family: inherit; }
 
 /* 1. Hero */
 .hero { position: relative; height: 560px; background: var(--pink); overflow: hidden; }
-.hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 50%; }
+.hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 85% 50%; }
 .hero__img--mo { display: none; }
 .hero__copy { position: relative; z-index: 1; height: 100%; display: flex; align-items: center; padding: 0 clamp(40px, 5.5vw, 160px); }
 .hero__inner { max-width: 440px; }
-.hero__eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-dark); margin-bottom: 14px; }
+.hero__eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #4A2A30; margin-bottom: 14px; }
 .hero__title { margin: 0; color: var(--ink); font-size: 44px; font-weight: 500; line-height: 1.12; letter-spacing: -.01em; }
 .hero__body { margin: 14px 0 26px; font-size: 16px; line-height: 1.5; color: var(--ink); }
 .hero__ctas { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -138,12 +138,12 @@ button { font-family: inherit; }
 .refer__title { margin: 6px 0 8px; color: var(--accent); font-size: 28px; font-weight: 600; }
 .refer__body { margin: 0 0 24px; font-size: 17px; line-height: 1.45; color: var(--ink); max-width: 480px; }
 .refer__ctas { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-.refer__img { position: relative; min-height: 600px; background: #F6D6DA; }
+.refer__img { position: relative; min-height: 600px; background: var(--pink-pale); }
 .refer__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
 
 /* 7. FAQ */
 .faq { max-width: 1260px; margin: 0 auto; }
-.faq__item { border-bottom: 1px solid #BDB5AB; }
+.faq__item { border-bottom: 1px solid #CDBDBB; }
 .faq__q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 26px 0; border: 0; background: transparent; text-align: left; font-size: 21px; color: var(--text); cursor: pointer; }
 .faq__q:hover { color: var(--accent); }
 .faq__sign { flex: none; width: 18px; height: 18px; color: var(--accent); transition: transform .25s; }
@@ -189,7 +189,7 @@ button { font-family: inherit; }
   .header__logo img { width: 170px; }
   .hero { height: auto; }
   .hero__img--pc { display: none; }
-  .hero__img--mo { display: block; position: static; height: auto; aspect-ratio: 1 / 1; object-position: 50% 42%; }
+  .hero__img--mo { display: block; position: static; height: auto; aspect-ratio: 1 / 1; object-position: 50% 50%; }
   .hero__copy { padding: 30px 20px 38px; }
   .hero__inner { max-width: none; }
   .hero__title { font-size: 34px; }
