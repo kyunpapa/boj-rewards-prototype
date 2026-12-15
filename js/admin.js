@@ -26,6 +26,7 @@
   async function init() {
     const { data: { session } } = await sb.auth.getSession();
     if (!session) { $('login').hidden = false; return; }
+    if (/access_token|code=/.test(location.hash + location.search)) history.replaceState(null, '', location.pathname);
     const { data: isAdmin } = await sb.rpc('is_admin');
     if (!isAdmin) { say('관리자 권한이 없는 계정이에요.', false); $('logout').hidden = false; return; }
     $('logout').hidden = false;
@@ -147,13 +148,50 @@
     }
   });
 
+  // Login: email magic link by default, password as an option
+  let usePassword = false;
+  $('pwToggle').addEventListener('click', () => {
+    usePassword = !usePassword;
+    $('pwField').hidden = !usePassword;
+    $('password').required = usePassword;
+    $('loginBtn').textContent = usePassword ? '로그인' : '로그인 링크 받기';
+    $('pwToggle').textContent = usePassword ? '이메일 링크로 로그인' : '비밀번호로 로그인';
+    clearMsg();
+  });
+
   $('login').addEventListener('submit', async (ev) => {
     ev.preventDefault();
-    const { error } = await sb.auth.signInWithPassword({ email: $('email').value, password: $('password').value });
-    if (error) { say('로그인하지 못했어요: ' + error.message, false); return; }
-    $('login').hidden = true; clearMsg(); init();
+    const email = $('email').value.trim();
+    const btn = $('loginBtn'); btn.disabled = true;
+    try {
+      if (usePassword) {
+        const { error } = await sb.auth.signInWithPassword({ email, password: $('password').value });
+        if (error) throw error;
+        $('login').hidden = true; clearMsg(); await init();
+      } else {
+        const { error } = await sb.auth.signInWithOtp({
+          email,
+          options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname }
+        });
+        if (error) throw error;
+        say(email + ' 로 로그인 링크를 보냈어요. 메일함(스팸함 포함)을 확인해 주세요.');
+      }
+    } catch (e) {
+      say('로그인하지 못했어요: ' + (e.message || e), false);
+    } finally {
+      btn.disabled = false;
+    }
   });
   $('logout').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
 
-  init().catch((e) => console.error(e));
+  // Coming back from the email link: the session arrives in the URL
+  let started = false;
+  const start = () => { if (started) return; started = true; init().catch((e) => console.error(e)); };
+  sb.auth.onAuthStateChange((event, session) => {
+    if (event === 'SIGNED_IN' && session && !$('login').hidden) {
+      $('login').hidden = true; clearMsg(); started = false; start();
+      history.replaceState(null, '', location.pathname);
+    }
+  });
+  start();
 })();
