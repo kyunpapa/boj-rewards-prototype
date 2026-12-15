@@ -24,10 +24,10 @@
     ticket: s48('<path d="M6 18h36v5a3 3 0 0 0 0 6v5H6v-5a3 3 0 0 0 0-6z"/><path d="M31 18v16" stroke-dasharray="2 3"/><path d="M12 18l20-8 3 4"/><path d="M18.5 29.5c-3-2.2-5-4-5-6.2 0-1.5 1.2-2.5 2.5-2.5 1 0 2 .6 2.5 1.5.5-.9 1.5-1.5 2.5-1.5 1.3 0 2.5 1 2.5 2.5 0 2.2-2 4-5 6.2z"/>'),
 
     // tiers
-    amber: gem('#F6D9A8'),
-    jade: gem('#CFE3D3'),
-    pearl: gem('#F4EEE6'),
-    sapphire: gem('#CAD6EE', '<path d="M33 4.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="currentColor"/>'),
+    amber: gem('#EBD3B5'),
+    jade: gem('#D6E0D4'),
+    pearl: gem('#F4EDE9'),
+    sapphire: gem('#D2D8E8', '<path d="M33 4.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="currentColor"/>'),
 
     check: s24('<path d="M4.5 12.5l4.5 4.5L19.5 6.5"/>'),
     plus: s24('<path d="M12 4v16M4 12h16"/>')
