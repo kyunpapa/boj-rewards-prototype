@@ -48,10 +48,11 @@
     <p class="msg" id="msg" role="status"></p>
 
     <form class="card login" id="login" hidden>
-      <p class="hint" style="margin:0">아마존 배너 보드와 같은 관리자 계정으로 로그인하세요.</p>
+      <p class="hint" style="margin:0">관리자 이메일을 입력하면 로그인 링크를 보내드려요. 메일의 링크를 누르면 바로 들어와요.</p>
       <label>이메일<input type="email" id="email" autocomplete="username" required></label>
-      <label>비밀번호<input type="password" id="password" autocomplete="current-password" required></label>
-      <button class="btn btn--accent" type="submit">로그인</button>
+      <label id="pwField" hidden>비밀번호<input type="password" id="password" autocomplete="current-password"></label>
+      <button class="btn btn--accent" type="submit" id="loginBtn">로그인 링크 받기</button>
+      <button class="link-btn" type="button" id="pwToggle" style="align-self:center">비밀번호로 로그인</button>
     </form>
 
     <div id="editor" hidden>
