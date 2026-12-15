@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BOJ Rewards — Prototype</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="announce" data-copy="announcement">Save big on bestsellers &amp; exclusive sets</div>
+
+  <header class="header">
+    <div class="wrap">
+      <div class="header__row">
+        <a class="logo" href="#">BEAUTY OF JOSEON</a>
+        <div class="header__icons" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Main">
+        <a href="#">SHOP</a><a href="#">SAVE WITH SETS</a><a href="#">BEST SELLERS</a><a href="#">INGREDIENTS</a>
+        <span class="nav__right"><a href="#" class="is-active">BOJ REWARDS</a><a href="#">ABOUT</a><a href="#">BLOG</a></span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero__img hero__img--pc" src="img/hero-pc.jpg" alt="">
+      <img class="hero__img hero__img--mo" src="img/hero-mo.jpg" alt="">
+      <div class="wrap hero__copy"><div class="hero__inner">
+        <div class="hero__eyebrow" data-copy="hero_eyebrow">Members Only</div>
+        <h1 class="hero__title" id="hero-title" data-copy="hero_title">Welcome to BOJ Rewards</h1>
+        <p class="hero__body" data-copy="hero_body">Earn gems every time you shop. Redeem them for full-sized skincare, discounts &amp; gifts.</p>
+        <div class="hero__ctas">
+          <a href="#" class="btn btn--accent" data-copy="hero_cta_primary">Sign Up</a>
+          <a href="#" class="btn btn--white" data-copy="hero_cta_secondary">Sign In</a>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 2. HOW IT WORKS -->
+    <section class="sec" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 class="sec-title" id="how-title" data-copy="how_title">How It Works</h2>
+        <div class="steps" id="steps"></div>
+      </div>
+    </section>
+
+    <!-- 3. VIP TIERS -->
+    <section class="sec sec--gray" aria-labelledby="tiers-title">
+      <div class="wrap">
+        <h2 class="sec-title" id="tiers-title" data-copy="tiers_title">VIP Tiers</h2>
+        <div class="tiers" id="tiers"></div>
+      </div>
+    </section>
+
+    <!-- 4. WAYS TO EARN -->
+    <section class="sec" aria-labelledby="earn-title">
+      <div class="wrap">
+        <h2 class="sec-title" id="earn-title" data-copy="earn_title">Ways to Earn Gems</h2>
+        <div class="earn-grid" id="earn"></div>
+      </div>
+    </section>
+
+    <!-- 5. REDEEM -->
+    <section class="sec sec--gray" aria-labelledby="redeem-title">
+      <div class="wrap">
+        <h2 class="sec-title" id="redeem-title" data-copy="redeem_title">Redeem for Rewards</h2>
+        <div class="carousel" id="carousel">
+          <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Previous rewards">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <div class="carousel__viewport"><div class="carousel__track" id="redeem"></div></div>
+          <button class="carousel__btn carousel__btn--next" type="button" aria-label="Next rewards">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="redeem__cta"><a href="#" class="btn btn--accent btn--upper" data-copy="redeem_cta">Redeem Now</a></div>
+      </div>
+    </section>
+
+    <!-- 5b. CONVERT -->
+    <section class="sec savings" aria-labelledby="savings-title">
+      <div class="wrap">
+        <h2 class="sec-title" id="savings-title" data-copy="savings_title">Convert Your Gems</h2>
+        <div class="savings__sub" data-copy="savings_sub">80 Gems = $5 Off</div>
+        <p class="savings__body" data-copy="savings_body">Turn your gems into a discount code at checkout.</p>
+        <div class="savings__grid" id="savings"></div>
+      </div>
+    </section>
+
+    <!-- 6. REFER A FRIEND -->
+    <section class="refer" id="refer" aria-labelledby="refer-title">
+      <div class="refer__copy">
+        <p class="refer__eyebrow" data-copy="refer_eyebrow">Refer a Friend</p>
+        <h2 class="refer__title" id="refer-title" data-copy="refer_title">Give 20% Off, Get 150 Gems</h2>
+        <p class="refer__body" data-copy="refer_body">Refer friends and they’ll get 20% off. Plus, you get 150 bonus gems.</p>
+        <div class="refer__ctas">
+          <a href="#" class="btn btn--accent" data-copy="refer_cta_primary">Join</a>
+          <a href="#" class="btn btn--line" data-copy="refer_cta_secondary">Sign In</a>
+        </div>
+      </div>
+      <div class="refer__img"><img src="img/refer.jpg" alt="Model holding Revive Firming Moisturizer"></div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section class="sec sec--gray" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 class="sec-title" id="faq-title" data-copy="faq_title">Frequently Asked Questions</h2>
+        <div class="faq" id="faq"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div><a class="logo" href="#">BEAUTY OF JOSEON</a></div>
+        <div><h3>Shop</h3><ul><li><a href="#">Best Sellers</a></li><li><a href="#">Save with Sets</a></li><li><a href="#">Ingredients</a></li></ul></div>
+        <div><h3>About</h3><ul><li><a href="#">Our Story</a></li><li><a href="#">BOJ Rewards</a></li><li><a href="#">Blog</a></li></ul></div>
+        <div><h3>Customer Care</h3><ul><li><a href="#">Contact Us</a></li><li><a href="#">Shipping</a></li><li><a href="#">FAQ</a></li></ul></div>
+      </div>
+      <div class="footer__note">Internal prototype — BOJ Rewards page renewal. Not a live store.</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
